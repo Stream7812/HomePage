@@ -35,7 +35,9 @@
             line-height: 1.5;
         }
 
-        /* --- Header: Links Grouped Near Logo --- */
+        a { text-decoration: none; color: inherit; }
+
+        /* --- Header --- */
         header {
             background: white;
             border-bottom: 1px solid var(--border-color);
@@ -60,7 +62,7 @@
         .nav-left-group {
             display: flex;
             align-items: center;
-            gap: 48px; /* Spacing between Logo and Links */
+            gap: 48px;
         }
 
         .logo {
@@ -112,9 +114,13 @@
             border: none;
             cursor: pointer;
             font-size: 15px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
         }
 
-        /* --- Hero Section: Card Layout --- */
+        /* --- Hero Section --- */
         .hero-wrapper {
             max-width: 1320px;
             margin: 30px auto 0;
@@ -151,7 +157,7 @@
             opacity: 0.95;
         }
 
-        /* --- Search Bar: Correct Bottom Position --- */
+        /* --- Search Bar --- */
         .search-container {
             margin-top: 32px;
             background: white;
@@ -195,7 +201,6 @@
             padding: 0 20px;
         }
 
-        /* --- Features --- */
         .features {
             margin-top: 80px;
             display: grid;
@@ -221,7 +226,6 @@
         .icon-pink { background: #FCE7F3; color: #DB2777; }
         .icon-gold { background: #FEF3C7; color: #D97706; }
 
-        /* --- Trending Destinations --- */
         .section-header {
             display: flex;
             justify-content: space-between;
@@ -239,20 +243,29 @@
             gap: 24px;
         }
 
+        .dest-card { 
+            position: relative; 
+            transition: transform 0.2s ease;
+        }
+        
+        .dest-card:hover {
+            transform: translateY(-5px);
+        }
+
         .dest-card img {
             width: 100%; height: 380px;
             object-fit: cover; border-radius: var(--border-radius);
             margin-bottom: 16px;
         }
 
-        .dest-card { position: relative; }
         .badge {
             position: absolute; top: 340px; left: 15px;
             background: white; padding: 5px 12px; border-radius: 8px;
             font-size: 12px; font-weight: 800; text-transform: uppercase;
+            color: var(--text-dark);
         }
 
-        /* --- Promo Banner WITH ICON WATERMARK --- */
+        /* --- Promo Banner --- */
         .promo-banner {
             margin-top: 100px;
             background: var(--promo-red);
@@ -333,7 +346,6 @@
     <!-- Header -->
     <header>
         <div class="nav-container">
-            <!-- Grouped Logo and Links -->
             <div class="nav-left-group">
                 <a href="#" class="logo">T-Goda</a>
                 <ul class="nav-links">
@@ -344,7 +356,6 @@
                 </ul>
             </div>
 
-            <!-- Auth Buttons Right -->
             <div class="nav-auth">
                 <a href="#" class="btn-signin">Sign In</a>
                 <button class="btn-primary">Create Account</button>
@@ -369,9 +380,10 @@
                     <i data-lucide="calendar" size="18"></i>
                     <input type="text" value="Oct 12 - Oct 18">
                 </div>
-                <button class="btn-primary" style="padding: 0 35px; display: flex; align-items: center; gap: 8px;">
+                <!-- Search Button Clickable Link -->
+                <a href="https://stream7812.github.io/Search-Page/#" class="btn-primary" style="padding: 0 35px; gap: 8px;">
                     <i data-lucide="search" size="18"></i> Search
-                </button>
+                </a>
             </div>
         </section>
     </div>
@@ -379,7 +391,6 @@
     <!-- Main Content -->
     <main class="main-content">
         
-        <!-- Features -->
         <section class="features">
             <div class="feature-card">
                 <div class="feature-icon icon-blue"><i data-lucide="tag" size="24"></i></div>
@@ -408,42 +419,52 @@
         </section>
 
         <section class="destinations-grid">
-            <div class="dest-card">
-                <img src="bangkok.png" alt="Bangkok">
-                <div class="badge">Top Rated</div>
-                <div class="dest-info">
-                    <h4>Bangkok, Thailand</h4>
-                    <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$120</span></p>
+            <!-- Card 1 -->
+            <a href="https://stream7812.github.io/Search-Page/#">
+                <div class="dest-card">
+                    <img src="bangkok.png" alt="Bangkok">
+                    <div class="badge">Top Rated</div>
+                    <div class="dest-info">
+                        <h4>Bangkok, Thailand</h4>
+                        <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$120</span></p>
+                    </div>
                 </div>
-            </div>
-            <div class="dest-card">
-                <img src="tokyo.png" alt="Tokyo">
-                <div class="dest-info">
-                    <h4>Tokyo, Japan</h4>
-                    <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$250</span></p>
+            </a>
+            <!-- Card 2 -->
+            <a href="https://stream7812.github.io/Search-Page/#">
+                <div class="dest-card">
+                    <img src="tokyo.png" alt="Tokyo">
+                    <div class="dest-info">
+                        <h4>Tokyo, Japan</h4>
+                        <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$250</span></p>
+                    </div>
                 </div>
-            </div>
-            <div class="dest-card">
-                <img src="paris.png" alt="Paris">
-                <div class="dest-info">
-                    <h4>Paris, France</h4>
-                    <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$180</span></p>
+            </a>
+            <!-- Card 3 -->
+            <a href="https://stream7812.github.io/Search-Page/#">
+                <div class="dest-card">
+                    <img src="paris.png" alt="Paris">
+                    <div class="dest-info">
+                        <h4>Paris, France</h4>
+                        <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$180</span></p>
+                    </div>
                 </div>
-            </div>
-            <div class="dest-card">
-                <img src="london.png" alt="London">
-                <div class="dest-info">
-                    <h4>London, UK</h4>
-                    <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$210</span></p>
+            </a>
+            <!-- Card 4 -->
+            <a href="https://stream7812.github.io/Search-Page/#">
+                <div class="dest-card">
+                    <img src="london.png" alt="London">
+                    <div class="dest-info">
+                        <h4>London, UK</h4>
+                        <p>Starting from <span style="color:var(--primary-blue); font-weight:700;">$210</span></p>
+                    </div>
                 </div>
-            </div>
+            </a>
         </section>
 
         <!-- Promo Banner -->
         <section class="promo-banner">
-            <!-- Ensure your icon is named tag-icon.png -->
             <img src="tag-icon.png" class="promo-bg-icon" alt="">
-
             <div class="promo-content">
                 <h2 style="font-size: 48px; font-weight: 800; margin-bottom: 20px;">Summer Sales: Up to 40% Off!</h2>
                 <p style="margin-bottom: 30px;">Exclusive member deals on flights and luxury hotels for your getaway.</p>
@@ -470,37 +491,30 @@
 
     <!-- Footer -->
     <footer>
-    <div class="nav-container footer-grid">
-        <div>
-        <div class="logo" style="color: #111827;">T-Goda</div>
-        <p style="margin-top: 20px; color: var(--text-gray); font-size: 14px;">Making world travel accessible, affordable, and delightful for everyone since 2024. Your journey starts here.</p>
+        <div class="nav-container footer-grid">
+            <div>
+                <div class="logo" style="color: #111827;">T-Goda</div>
+                <p style="margin-top: 20px; color: var(--text-gray); font-size: 14px;">Making world travel accessible, affordable, and delightful for everyone since 2024. Your journey starts here.</p>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <h4 style="font-size: 16px;">Company</h4>
+                <a href="#" style="color: var(--text-gray); font-size: 14px;">About Us</a>
+                <a href="#" style="color: var(--text-gray); font-size: 14px;">Careers</a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <h4 style="font-size: 16px;">Support</h4>
+                <a href="#" style="color: var(--text-gray); font-size: 14px;">Support</a>
+                <a href="#" style="color: var(--text-gray); font-size: 14px;">Mobile App</a>
+            </div>
+            <div style="display: flex; flex-direction: column; gap: 10px;">
+                <h4 style="font-size: 16px;">Legal</h4>
+                <a href="#" style="color: var(--text-gray); font-size: 14px;">Privacy Policy</a>
+                <a href="#" style="color: var(--text-gray); font-size: 14px;">Terms of Service</a>
+            </div>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-        <h4 style="font-size: 16px;">Company</h4>
-        <a href="#" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">About Us</a>
-        <a href="#" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">Careers</a>
+        <div class="nav-container" style="margin-top: 60px; border-top: 1px solid var(--border-color); padding-top: 30px;">
+            <p style="color: var(--text-gray); font-size: 14px;">© 2024 T-Goda Booking. All rights reserved.</p>
         </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-         <h4 style="font-size: 16px;">Support</h4>
-        <a href="#" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">Support</a>
-        <a href="#" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">Mobile App</a>
-        </div>
-        <div style="display: flex; flex-direction: column; gap: 10px;">
-        <h4 style="font-size: 16px;">Legal</h4>
-        <a href="#" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">Privacy Policy</a>
-        <a href="#" style="color: var(--text-gray); text-decoration: none; font-size: 14px;">Terms of Service</a>
-        </div>
-    </div>
-    <div class="nav-container" style="margin-top: 60px; border-top: 1px solid var(--border-color); padding-top: 30px;">
-        <p style="color: var(--text-gray); font-size: 14px;">© 2024 T-Goda Booking. All rights reserved.</p>
-    </div>
-    <div class="nav-container" style="margin-top: 16px;">
-    <div style="display: flex; gap: 10px;">
-        <div style="width:32px; height:32px; border-radius:50%; background:#e5e7eb; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#6b7280;">f</div>
-        <div style="width:32px; height:32px; border-radius:50%; background:#e5e7eb; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#6b7280;">ig</div>
-        <div style="width:32px; height:32px; border-radius:50%; background:#e5e7eb; display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; color:#6b7280;">tw</div>
-    </div>
-    </div>
     </footer>
 
     <script>
